@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NAVSRI - Campus Navigation System</title>
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="multiple-scenes view-control-buttons">
+
+<div id="pano"></div>
+
+<div id="sceneList">
+  <ul class="scenes">
+      <a href="javascript:void(0)" class="scene" data-id="0-main-entrance">
+        <li class="text">Main Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="1-entrance">
+        <li class="text">Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="2-garden-view">
+        <li class="text">Garden View</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="3-temple">
+        <li class="text">Temple</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="4-srinivas-institute-of-nursing-school">
+        <li class="text">Srinivas Institute of Nursing School</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="5-path-to-engineering-main">
+        <li class="text">Path to Engineering Main</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="6-path-to--engineering-main-block">
+        <li class="text">Path To  Engineering Main Block</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="7-srinivas-institute-of-technology-engineering-block">
+        <li class="text">Srinivas Institute of Technology (Engineering Block)</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="8-engineering-main-stage">
+        <li class="text">Engineering Main Stage</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="9-engineering-block-ii">
+        <li class="text">Engineering Block II</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="10-engineering-office-entrance">
+        <li class="text">Engineering Office Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="11-administrative-officesoffice---i">
+        <li class="text">Administrative Offices,Office - I</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="12-principal-office">
+        <li class="text">Principal Office</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="13-engineering-office-ii">
+        <li class="text">Engineering Office II</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="14-way-to--administrative-officecorridor">
+        <li class="text">Way to  Administrative Office,Corridor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="15-stationery-shop">
+        <li class="text">Stationery Shop</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="16-ramp-wayway-to-first-floor">
+        <li class="text">Ramp Way,Way to First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="17-first-floor">
+        <li class="text">First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="18-computer-center">
+        <li class="text">Computer Center</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="19-physics-laboratory">
+        <li class="text">Physics Laboratory</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="20-second-floor---centre-for-future-skills">
+        <li class="text">Second Floor - Centre For Future Skills</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="21-labs-1-to-4">
+        <li class="text">Labs 1 to 4</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="22-lab-5-to-7">
+        <li class="text">Lab 5 to 7</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="23-third-floor">
+        <li class="text">Third Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="24-ece-laboratoriesnexus-club">
+        <li class="text">ECE Laboratories,Nexus Club</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="25-department-of-artificial-intelligence-and-data-science">
+        <li class="text">Department of Artificial Intelligence and Data Science</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="26-department-of-artificial-intelligence-and-data-science-hod-and-faculty-cabin">
+        <li class="text">Department of Artificial Intelligence and Data Science Hod and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="27-fourth-floor">
+        <li class="text">Fourth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="28-engineering-block-auditorium">
+        <li class="text">Engineering Block Auditorium</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="29-department-of-computer-science-and-business-systemwrkube">
+        <li class="text">Department of Computer Science and Business system,wrkube</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="30-department-of-computer-science-and-business-system-hod-and-faculty-cabin">
+        <li class="text">Department of Computer Science and Business system Hod and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="31-badminton-court">
+        <li class="text">Badminton Court</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="32-pharmacy-block">
+        <li class="text">Pharmacy Block</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="33-way-to-girls-hostel">
+        <li class="text">Way to Girls Hostel</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="34-borewellway-to-girls-hostel-">
+        <li class="text">Borewell,Way To Girls Hostel </li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="35-path-to-girls-hostel">
+        <li class="text">Path to Girls Hostel</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="36-srinivas-college-of-pharmacy">
+        <li class="text">Srinivas College of Pharmacy</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="37-engineering-block-ii-ground-floor">
+        <li class="text">Engineering Block-II Ground Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="38-block-ii-ground-floor">
+        <li class="text">Block-II Ground Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="39-block--ii-seminar-hall">
+        <li class="text">Block -II Seminar Hall</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="40-block-ii-ground-floor--class-rooms">
+        <li class="text">Block-II Ground Floor  Class Rooms</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="41-staircase--way-to-first-floor">
+        <li class="text">StairCase -Way to First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="42-block--ii-first-floor">
+        <li class="text">Block -II First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="43-department-of-computer-science-and-engineering">
+        <li class="text">Department of Computer science and Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="44-computer-science-and-engineering-hod-and-faculty-cabin">
+        <li class="text">Computer science and Engineering HOD and Faculty cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="45-computer-graphicsdbms-algorithm-lab">
+        <li class="text">Computer Graphics,DBMS ,Algorithm LAB</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="46-computer-graphicsdbms-algorithm-lab--inside">
+        <li class="text">Computer Graphics,DBMS ,Algorithm LAB -Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="47-staircase--way-to-second-floor">
+        <li class="text">StairCase -Way to Second Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="48-block-ii-second-floor">
+        <li class="text">Block-II Second Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="49-block-ii-caed-laboratory">
+        <li class="text">Block-II CAED Laboratory</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="50-department-of-placement">
+        <li class="text">Department of Placement</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="51-department-of-training-and-placement--inside">
+        <li class="text">Department of Training and Placement -Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="52-department-of-training-and-placement">
+        <li class="text">Department of Training and Placement</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="53-cse-web-development-data-structureproject-lab-inside">
+        <li class="text">CSE-Web Development ,Data Structure,Project Lab-Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="54-cse-web-development-data-structureproject-lab">
+        <li class="text">CSE-Web Development ,Data Structure,Project Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="55-block-ii--third-floor">
+        <li class="text">Block II -Third Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="56-department-of-electronics-and-communication-engineering">
+        <li class="text">Department of Electronics and Communication Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="57-department-of-electronics-and-communication-engineering-hod-and--faculty-cabin">
+        <li class="text">Department of Electronics and Communication Engineering HOD and  Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="58-ssoscedpinnovation-cellvisl-hdl--labs">
+        <li class="text">SSOSC,EDP,Innovation Cell,VISL ,HDL  Labs</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="59-block-ii---fourth-floor">
+        <li class="text">Block-II - Fourth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="60-department-of-computer-science-and-designinformation-science-and-engineering-artificial-science-and-machine-learning">
+        <li class="text">Department of Computer science and Design,Information Science and Engineering ,Artificial Science and Machine Learning</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="61-department-of-computer-science-and-designinformation-science-and-engineering-artificial-science-and-machine-learning-faculty-cabins">
+        <li class="text">Department of Computer science and Design,Information Science and Engineering ,Artificial Science and Machine Learning Faculty Cabins</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="62-department-of-computer-science-and-designinformation-science-and-engineering-artificial-science-and-machine-learning-hod-and-faculty-cabins">
+        <li class="text">Department of Computer science and Design,Information Science and Engineering ,Artificial Science and Machine Learning HOD and Faculty Cabins</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="63-department-of-computer-science-and-designinformation-science-and-engineering-artificial-science-and-machine-learning-laboratories--inside">
+        <li class="text">Department of Computer science and Design,Information Science and Engineering ,Artificial Science and Machine Learning Laboratories -Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="64-department-of-computer-science-and-designinformation-science-and-engineering-artificial-science-and-machine-learning-laboratories">
+        <li class="text">Department of Computer science and Design,Information Science and Engineering ,Artificial Science and Machine Learning Laboratories</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="65-staircase--way-to-fifth-floor">
+        <li class="text">StairCase -Way to Fifth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="66-block-ii--fifth-floor">
+        <li class="text">Block II -Fifth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="67-department-of-master-of-business-administration">
+        <li class="text">Department of Master of Business Administration</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="68-department-of-master-of-business-administration-hod-and-faculty-cabin">
+        <li class="text">Department of Master of Business Administration HOD and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="69-department-of-master-of-business-administration-classrooms">
+        <li class="text">Department of Master of Business Administration Classrooms</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="70-pedestrian-paths-to-other-block">
+        <li class="text">Pedestrian Paths To Other Block</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="2-way-to-srinivas-school-of-architecture">
+        <li class="text">Way to Srinivas School of Architecture</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="3-srinivas-school-of-architecture">
+        <li class="text">Srinivas School of Architecture</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="4-srinivas-school-of-architecture-entrance">
+        <li class="text">Srinivas School of Architecture Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="5-way-to-sewage-treatement-plant">
+        <li class="text">Way to Sewage Treatement Plant</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="6-architecture-block--iv">
+        <li class="text">Architecture Block -IV</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="7-architecture-block">
+        <li class="text">Architecture Block</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="8-srinivas-school-of-architecture-staff-room--1">
+        <li class="text">Srinivas School of Architecture-Staff Room -1</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="9-architecture-staff-room-inside--i">
+        <li class="text">Architecture Staff Room Inside -I</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="10-arch-block--way-to-exhibition">
+        <li class="text">Arch Block -Way to Exhibition</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="11-arch-block---libraryexhibition">
+        <li class="text">Arch Block - Library,Exhibition</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="12-arch-block--ground-floor-studio-path">
+        <li class="text">Arch Block -Ground Floor Studio Path</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="13-arch-block---studio-inside">
+        <li class="text">Arch Block - Studio Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="14-cadcam-lab">
+        <li class="text">CAD(CAM) Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="15-cadcamlab-inside">
+        <li class="text">CAD(CAM)Lab Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="16-arch-block--way-to-first-floor">
+        <li class="text">Arch Block -Way To First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="17-arch-block--first-floor-view">
+        <li class="text">Arch Block -First Floor View</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="18-arch-block-first-floor">
+        <li class="text">Arch Block-First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="19-arch-block-staff-room-2">
+        <li class="text">Arch BLock-Staff Room 2</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="20-arch-block---way-to-first-floor--studios">
+        <li class="text">Arch Block - Way to First Floor  Studios</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="21-arch-block-first-floor-studios-path">
+        <li class="text">Arch Block First Floor Studios Path</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="22-arch-block--carpentry-workshop-department-of-mathematics">
+        <li class="text">Arch Block -Carpentry WorkShop, Department of Mathematics</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="23-arch-block--material-labdepartmet-of-mathematics">
+        <li class="text">Arch Block -Material Lab,Departmet of Mathematics</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="24-arch-block----way-to-second-floor">
+        <li class="text">Arch Block -  Way To Second Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="25-arch-block--second-floor-studios">
+        <li class="text">Arch Block -Second Floor Studios</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="26-arch-block--second-floor">
+        <li class="text">Arch Block -Second Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="27-department-of-mathematics-hod-and-faculty-cabin">
+        <li class="text">Department Of Mathematics HOD and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="28-department-of-mathematics">
+        <li class="text">Department Of Mathematics</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="29-way-to-library-block-">
+        <li class="text">Way To Library Block .</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="30-way-to-library-block-">
+        <li class="text">Way To Library Block ..</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="31-library-block-main-entrance">
+        <li class="text">Library Block Main Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="32-library-block--entrance">
+        <li class="text">Library Block -Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="33-libraray-block---ground-floor-pathway">
+        <li class="text">Libraray Block - Ground Floor PathWay</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="34-libraray-block--centre-view">
+        <li class="text">Libraray Block -Centre View</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="35-library-block-innovation-cell">
+        <li class="text">Library Block-Innovation Cell</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="36-library-block-way-to-library">
+        <li class="text">Library Block-Way to Library</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="37-library-block-library-entry">
+        <li class="text">Library Block-Library Entry</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="38-library-block-library-room-sections">
+        <li class="text">Library Block-Library Room Sections</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="39-library-block--digital-library">
+        <li class="text">Library Block -Digital Library</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="40-library-block----way-to-reference-section">
+        <li class="text">Library Block -  Way To Reference Section</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="41-library-block--library-reference-section-first-floor">
+        <li class="text">Library Block -Library Reference Section First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="42-libraray-block--reference-section-inside--ii">
+        <li class="text">Libraray Block -Reference Section Inside -II</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="43-libraray-block--aerodynamics-labaircraft-propulsion-labaircraft-structures-lab">
+        <li class="text">Libraray Block -Aerodynamics Lab,Aircraft Propulsion Lab,Aircraft Structures Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="44-libraray-block--aerodynamics-labaircraft-propulsion-labaircraft-structures-lab-inside">
+        <li class="text">Libraray Block -Aerodynamics Lab,Aircraft Propulsion Lab,Aircraft Structures Lab-Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="45-library-block---way-to-first-floor-through--ramp">
+        <li class="text">Library Block - Way To First Floor Through  Ramp</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="46-libraray-block---department-of-electrical--electronics-engineeringdc-machines-synchronous-machine-labtransformers-and-indunction-machine-laboratory">
+        <li class="text">Libraray Block - Department Of Electrical &amp; Electronics Engineering,DC Machines Synchronous Machine Lab,Transformers and Indunction Machine Laboratory</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="47-libraray-block---dc-machines-synchronous-machine-labtransformers-and-indunction-machine-laboratory--inside">
+        <li class="text">Libraray Block - DC Machines Synchronous Machine Lab,Transformers and Indunction Machine Laboratory -Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="48-library-block-analog-electronics-laboratorypower-electronics-laboratory">
+        <li class="text">Library Block-Analog Electronics Laboratory,Power Electronics Laboratory</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="49-library-block--first-floor-ramp">
+        <li class="text">Library Block- First Floor (Ramp)</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="50-library-block-research-and-development-cell">
+        <li class="text">Library Block-Research and Development Cell</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="51-library-block-control-system-laboratory">
+        <li class="text">Library Block-Control System Laboratory</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="52-library-block-edp-cell">
+        <li class="text">Library Block-EDP Cell</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="53-library-block--path-way-to-stairs-and-classrooms">
+        <li class="text">Library Block- Path Way (to Stairs and ClassRooms.)</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="54-library-block--path-way-to-stairs-and-classrooms">
+        <li class="text">Library Block- Path Way (to Stairs and ClassRooms)</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="55-library-block-electrical--electronics-engineering-faculty-cabins">
+        <li class="text">Library Block-Electrical &amp; Electronics Engineering Faculty Cabins</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="56-library-block-first-floor---department-of-nano-technology">
+        <li class="text">Library Block-First Floor - Department of Nano Technology</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="57-library-block-stairs-way-to-first-floor">
+        <li class="text">Library Block-Stairs Way to First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="58-library-block-way-to-first-floor-stairs">
+        <li class="text">Library Block-Way to First Floor Stairs</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="59-library-block-first-floor-through-stairs">
+        <li class="text">Library Block-First Floor (through Stairs)</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="60-way-to-automobile-worksshop">
+        <li class="text">Way to Automobile WorksShop</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="61-mechanical-workshop">
+        <li class="text">Mechanical Workshop</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="62-mechanical-workshop-entrance">
+        <li class="text">Mechanical Workshop Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="63-energy-combustion-lab">
+        <li class="text">Energy Combustion Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="64-hydraulics-lab">
+        <li class="text">Hydraulics Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="65-machine-shop-inside">
+        <li class="text">Machine Shop Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="66-machine-shop">
+        <li class="text">Machine Shop</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="67-boys-hostel-entrance">
+        <li class="text">Boys Hostel Entrance</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="68-boys-hostel-ground-floor">
+        <li class="text">Boys Hostel Ground Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="69-boys-hostel-main-gate">
+        <li class="text">Boys Hostel Main Gate</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="70-boys-hostel-mess-hall">
+        <li class="text">Boys hostel Mess Hall</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="71-way-to-boys-hostel">
+        <li class="text">Way to Boys Hostel</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="74-mechanical-block--canteen">
+        <li class="text">Mechanical Block -Canteen</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="75-mechanical-block--ground-floor">
+        <li class="text">Mechanical Block -Ground Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="76-sports-room-inside">
+        <li class="text">Sports Room Inside</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="77-mechanical-block-way-to-first-floor">
+        <li class="text">Mechanical Block-Way to First Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="78-mechanical-block-first-floor-department-of-mechanical-engineering">
+        <li class="text">Mechanical Block-First Floor Department Of Mechanical Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="79-mechanical-block-cad-cam-lab">
+        <li class="text">Mechanical Block-CAD CAM Lab</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="80-mechanical-block-ipc-cell">
+        <li class="text">Mechanical Block-IPC Cell</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="81-mechanical-block--department-of-mechanical--hod-and-faculty-cabins">
+        <li class="text">Mechanical Block- Department of Mechanical  HOD and Faculty Cabins</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="82-mechanical-block-way-to-second-floor">
+        <li class="text">Mechanical Block-Way To Second Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="83-mechanical-block--second-floor--department-of-marine-engineering">
+        <li class="text">Mechanical Block- Second Floor -Department Of Marine Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="84-mechanical-block-second-floor-way-to--faculty--cabins">
+        <li class="text">Mechanical Block-Second Floor Way To  Faculty  Cabins</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="85-mechanical-block-marine-engineering-activity-room">
+        <li class="text">Mechanical Block-Marine Engineering Activity Room</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="86-mechanical-block-second-floor-faculty-cabins---i">
+        <li class="text">Mechanical Block-Second Floor Faculty Cabins - I</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="87-mechanical-block--second-floor-faculty-cabins--ii">
+        <li class="text">Mechanical Block- second Floor Faculty Cabins -II</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="88-mechanical-block-second-floor--way-to-marine-faculty-cabin">
+        <li class="text">Mechanical Block-Second Floor -Way to Marine Faculty cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="89-mechanical-block-department-of-marine-engineering-hod-and-faculty-cabin">
+        <li class="text">Mechanical Block-Department Of Marine Engineering HOD and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="90-mechanical-block-way-to-third-floor">
+        <li class="text">Mechanical Block-Way to Third Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="91-mechanical-block-third-floor-department-of-aeronautical-engineering">
+        <li class="text">Mechanical Block-Third Floor-Department Of Aeronautical Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="92-mechanical-block-aeronautical-engineering-class-rooms">
+        <li class="text">Mechanical Block-Aeronautical Engineering Class Rooms</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="93-mechanical-block-aeronautical-engineering-hod-and-faculty-cabin--saosc">
+        <li class="text">Mechanical Block-Aeronautical Engineering-HOD and Faculty Cabin , SAOSC</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="94-mechanical-block--department-of-automobile-engineering--faculty-cabin">
+        <li class="text">Mechanical Block- Department Of Automobile Engineering  Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="95-mechanical-block--department-of-automobile--engineering-hod">
+        <li class="text">Mechanical Block- Department Of Automobile  Engineering-HOD</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="96-mechanical-block--department-of-automobile--engineering">
+        <li class="text">Mechanical Block- Department Of Automobile  Engineering</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="97-mechanical-block-automobile-engineering-class-rooms">
+        <li class="text">Mechanical Block-Automobile Engineering Class Rooms</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="98-mechanical-block-department-of-mca-hod-and-faculty-cabin">
+        <li class="text">Mechanical Block-Department Of MCA-HOD and Faculty Cabin</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="99-mechanical-block-fourth-floor--department-of-mca">
+        <li class="text">Mechanical Block-Fourth Floor -Department Of MCA</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="100-mechanical-block-way-to-fifth-floor">
+        <li class="text">Mechanical Block-Way To Fifth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="101-mechanical-block-way-to-fourth-floor">
+        <li class="text">Mechanical Block-Way to Fourth Floor</li>
+      </a>
+      <a href="javascript:void(0)" class="scene" data-id="102-mechanical-block-sports-room">
+        <li class="text">Mechanical Block-Sports Room</li>
+      </a>
+    </ul>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="fullscreenToggle">
+  <img class="icon off" src="img/fullscreen.png">
+  <img class="icon on" src="img/windowed.png">
+</a>
+
+<a href="javascript:void(0)" id="sceneListToggle">
+  <img class="icon off" src="img/expand.png">
+  <img class="icon on" src="img/collapse.png">
+</a>
+
+<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+  <img class="icon" src="img/up.png">
+</a>
+<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+  <img class="icon" src="img/down.png">
+</a>
+<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+  <img class="icon" src="img/left.png">
+</a>
+<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+  <img class="icon" src="img/right.png">
+</a>
+<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+  <img class="icon" src="img/plus.png">
+</a>
+<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+  <img class="icon" src="img/minus.png">
+</a>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="data.js"></script>
+<script src="index.js"></script>
+
+</body>
+</html>
